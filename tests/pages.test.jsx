@@ -18,10 +18,22 @@ test("the public guide is reachable and Jobs is the single listings link in the 
   renderAt("/about", <Route path="*" element={<App />} />, { user: null });
   expect(screen.getByRole("heading", { name: "Find your first opportunity." })).toBeInTheDocument();
   const nav = screen.getByRole("navigation", { name: "main" });
-  expect(nav.querySelector('a[href="/jobs"]')).toHaveTextContent("jobs");
+  expect(nav.querySelector('a[href="/jobs"]')).toHaveTextContent("Jobs");
   expect(nav.querySelector('a[href="/jobs?kind=internship"]')).toBeNull();
   expect(screen.getByRole("link", { name: "Explore internships" })).toHaveAttribute("href", "/jobs?kind=internship");
   expect(screen.getByRole("link", { name: "My applications" })).toHaveAttribute("href", "/applications");
+});
+
+test("the site menu exposes its open state and closes with Escape", () => {
+  renderAt("/about", <Route path="*" element={<App />} />, { user: null });
+  const menu = screen.getByRole("button", { name: "Menu" });
+  fireEvent.click(menu);
+  expect(menu).toHaveAttribute("aria-expanded", "true");
+  expect(screen.getByRole("navigation", { name: "main" })).toHaveAttribute("data-open", "true");
+  fireEvent.keyDown(menu, { key: "Escape" });
+  expect(menu).toHaveAttribute("aria-expanded", "false");
+  expect(menu).toHaveFocus();
+  expect(screen.getByRole("navigation", { name: "Student resources" })).toBeInTheDocument();
 });
 
 test("the public homepage shows live listings and sends search filters to Jobs", async () => {
