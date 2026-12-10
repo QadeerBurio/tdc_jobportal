@@ -2,6 +2,7 @@ import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { useAuth } from "./auth";
 import Layout from "./components/Layout";
 import { Loading } from "./components/Status";
+import About from "./pages/About";
 import Apply from "./pages/Apply";
 import Company from "./pages/Company";
 import ForgotPassword from "./pages/ForgotPassword";
@@ -26,6 +27,7 @@ export default function App() {
     <Routes>
       <Route element={<Layout />}>
         <Route index element={<Home />} />
+        <Route path="about" element={<About />} />
         <Route path="jobs" element={<Jobs />} />
         <Route path="jobs/:id" element={<JobDetail />} />
         <Route path="jobs/:id/apply" element={<SignedIn><Apply /></SignedIn>} />

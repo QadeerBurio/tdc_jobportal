@@ -22,7 +22,7 @@ export default function Layout() {
           <Logo />
           <nav className="top-nav" aria-label="main">
             <NavLink to="/jobs">jobs</NavLink>
-            <NavLink to="/jobs?kind=internship">internships</NavLink>
+            <NavLink to="/about">about</NavLink>
             {user && <NavLink to="/applications">my applications</NavLink>}
             {user ? (
               <button type="button" className="linkish" onClick={async () => { await logout(); nav("/"); }}>log out</button>
@@ -38,6 +38,7 @@ export default function Layout() {
       <footer className="foot">
         <div className="wrap foot-row">
           <span>tdc · jobs and internships for students in Pakistan</span>
+          <Link to="/about">about tdc jobs</Link>
           <a href={PARTNER_PORTAL}>post a job (employers)</a>
           <a href="https://gettdc.pk">gettdc.pk</a>
         </div>

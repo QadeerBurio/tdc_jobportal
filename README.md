@@ -9,6 +9,7 @@ Vite + React + React Router (a single-page app), deployed on Vercel.
 | Path | What |
 |---|---|
 | `/` | home: search, quick filters, latest jobs |
+| `/about` | public guide to browsing, applying, and tracking applications |
 | `/jobs` | the list, filters in the URL: `q`, `city`, `kind` (internship / job), `category`, `remote=1`, `paid=1`, `posted` (1 / 7 / 30) |
 | `/jobs/:id` | a job; imported jobs: "Apply on company site"; JobPosting data for Google on open tdc jobs |
 | `/jobs/:id/apply` | signed in: a tdc resume or a PDF, phone, city, a short note, then "what the company will see", then send |

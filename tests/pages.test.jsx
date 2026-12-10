@@ -1,5 +1,6 @@
 import { describe, expect, test } from "vitest";
 import { fireEvent, screen, waitFor } from "@testing-library/react";
+import App from "../src/App";
 import Apply from "../src/pages/Apply";
 import JobDetail from "../src/pages/JobDetail";
 import Jobs from "../src/pages/Jobs";
@@ -12,6 +13,35 @@ import { mockFetch, renderAt, Route } from "./helpers";
 
 const job = (o = {}) => ({ id: "j1", title: "Data Analyst", company: { name: "Hire Co", slug: "hire-co", logo: "", website: "https://hireco.pk" }, location: "Karachi, Pakistan", city: "karachi", remote: false, locationType: "On-site", type: "Full-time", kind: "job", category: "Technology", salary: "60,000 PKR", salaryMin: 60000, salaryMax: 90000, currency: "PKR", paid: "paid", experienceLevel: "Entry Level", skills: ["Excel"], postedAt: "2026-12-08T00:00:00Z", deadline: "2027-01-08T00:00:00Z", status: "open", external: false, applyUrl: "", description: "Do things.", requirements: ["Excel"], responsibilities: [], benefits: [], ...o });
 const SANA = { id: "u1", name: "Sana Student", email: "sana@x.pk", phone: "0300", city: "Karachi" };
+
+test("the public guide is reachable and Jobs is the single listings link in the header", () => {
+  renderAt("/about", <Route path="*" element={<App />} />, { user: null });
+  expect(screen.getByRole("heading", { name: "Find your first opportunity." })).toBeInTheDocument();
+  const nav = screen.getByRole("navigation", { name: "main" });
+  expect(nav.querySelector('a[href="/jobs"]')).toHaveTextContent("jobs");
+  expect(nav.querySelector('a[href="/jobs?kind=internship"]')).toBeNull();
+  expect(screen.getByRole("link", { name: "Explore internships" })).toHaveAttribute("href", "/jobs?kind=internship");
+  expect(screen.getByRole("link", { name: "My applications" })).toHaveAttribute("href", "/applications");
+});
+
+test("the public homepage shows live listings and sends search filters to Jobs", async () => {
+  const calls = mockFetch({
+    "GET /jobs-web/jobs": [200, { jobs: [job()], total: 1, page: 1, totalPages: 1 }],
+    "GET /jobs-web/facets": [200, { total: 1, internships: 0, remote: 0, cities: [{ value: "karachi", label: "Karachi" }] }],
+  });
+  renderAt("/", <Route path="*" element={<App />} />, { user: null });
+  expect(await screen.findByRole("link", { name: "Data Analyst" })).toHaveAttribute("href", "/jobs/j1");
+  expect(await screen.findByRole("link", { name: "Karachi" })).toHaveAttribute("href", "/jobs?city=karachi");
+  fireEvent.change(screen.getByLabelText("Role or company"), { target: { value: "  Data analyst  " } });
+  fireEvent.change(screen.getByLabelText("City"), { target: { value: "karachi" } });
+  fireEvent.click(screen.getByRole("button", { name: "Search" }));
+  await waitFor(() => {
+    expect(calls.some(({ search }) => {
+      const params = new URLSearchParams(search);
+      return params.get("q") === "Data analyst" && params.get("city") === "karachi";
+    })).toBe(true);
+  });
+});
 
 describe("sign up in the app", () => {
   test("a computer: the QR code (made in the page, for go.gettdc.pk) and both stores, the exact text", async () => {
