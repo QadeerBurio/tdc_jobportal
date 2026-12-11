@@ -47,7 +47,10 @@ export default function Jobs() {
   return (
     <>
       <GetAppBanner />
-      <h1 className="page-title">{filters.kind === "internship" ? "internships" : filters.kind === "job" ? "jobs" : "jobs and internships"}</h1>
+      <header className="listing-intro">
+        <h1 className="page-title">{filters.kind === "internship" ? "internships" : filters.kind === "job" ? "jobs" : "jobs and internships"}</h1>
+        <p>Search by role, city, or work arrangement.</p>
+      </header>
       <form className="filters" onSubmit={(e) => { e.preventDefault(); set("q", q.trim()); }} aria-label="filters">
         <div className="f-search">
           <label className="sr" htmlFor="fq">search</label>

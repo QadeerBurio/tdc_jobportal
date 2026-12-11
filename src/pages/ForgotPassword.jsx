@@ -22,10 +22,10 @@ export default function ForgotPassword() {
     try { await fn(); } catch (err) { setError(err); } finally { setBusy(false); }
   };
   return (
-    <div className="narrow">
-      <h1>forgot password</h1>
+    <div className="narrow account-panel account-recovery">
+      <h1>Reset your password</h1>
       {step === "email" && (
-        <form className="card form" onSubmit={run(async () => { const r = await jobsApi.forgot(email.trim()); setUserId(r.userId); setStep("code"); })}>
+        <form className="form" onSubmit={run(async () => { const r = await jobsApi.forgot(email.trim()); setUserId(r.userId); setStep("code"); })}>
           <p className="muted">we'll email you a code.</p>
           <label>email<input type="email" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} /></label>
           <ErrorNote error={error} />
@@ -33,7 +33,7 @@ export default function ForgotPassword() {
         </form>
       )}
       {step === "code" && (
-        <form className="card form" onSubmit={run(async () => { const r = await jobsApi.verifyCode(userId, code.trim()); setResetToken(r.resetToken); setStep("password"); })}>
+        <form className="form" onSubmit={run(async () => { const r = await jobsApi.verifyCode(userId, code.trim()); setResetToken(r.resetToken); setStep("password"); })}>
           <p className="muted">enter the code we sent to {email}.</p>
           <label>code<input inputMode="numeric" autoComplete="one-time-code" required value={code} onChange={(e) => setCode(e.target.value)} /></label>
           <ErrorNote error={error} />
@@ -41,14 +41,14 @@ export default function ForgotPassword() {
         </form>
       )}
       {step === "password" && (
-        <form className="card form" onSubmit={run(async () => { await jobsApi.resetPassword(resetToken, password); setStep("done"); })}>
+        <form className="form" onSubmit={run(async () => { await jobsApi.resetPassword(resetToken, password); setStep("done"); })}>
           <label>new password<input type="password" minLength={6} required autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} /></label>
           <ErrorNote error={error} />
           <button className="btn btn-dark btn-block" disabled={busy}>{busy ? "saving…" : "set the new password"}</button>
         </form>
       )}
       {step === "done" && (
-        <div className="card form"><p role="status">your password is changed, here and in the app.</p><Link className="btn btn-dark btn-block" to="/login">log in</Link></div>
+        <div className="form"><p role="status">your password is changed, here and in the app.</p><Link className="btn btn-dark btn-block" to="/login">log in</Link></div>
       )}
     </div>
   );

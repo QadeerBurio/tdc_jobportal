@@ -16,6 +16,7 @@ export default function Login() {
   const nav = useNavigate();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(null);
   if (user) return <Navigate to={next} replace />;
@@ -26,20 +27,34 @@ export default function Login() {
     try { await login(email.trim(), password); nav(next, { replace: true }); } catch (err) { setError(err); setBusy(false); }
   };
   return (
-    <div className="narrow">
-      <h1>log in</h1>
-      <p className="muted">use the email and password of your tdc student account.</p>
-      <form className="card form" onSubmit={submit}>
-        <label>email<input type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} /></label>
-        <label>password<input type="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} /></label>
-        {error?.code === "PARTNER_ACCOUNT" ? (
-          <p className="note note-error" role="alert">Please use the partner portal: <a href={error.data?.url || PARTNER_PORTAL}>{(error.data?.url || PARTNER_PORTAL).replace(/^https:\/\//, "")}</a></p>
-        ) : error?.code === "VERIFY_IN_APP" ? (
-          <p className="note note-error" role="alert">confirm your email in the tdc app first, then log in here.</p>
-        ) : <ErrorNote error={error} />}
-        <button className="btn btn-dark btn-block" disabled={busy}>{busy ? "logging in…" : "log in"}</button>
-        <div className="row-between small"><Link to="/forgot-password">forgot password?</Link><Link to="/signup">sign up</Link></div>
-      </form>
+    <div className="account-layout">
+      <aside className="account-intro">
+        <h2>Your next opportunity starts here.</h2>
+        <p>Apply with your tdc resume or a PDF and track the applications you submit through tdc Jobs.</p>
+        <Link to="/jobs">Browse jobs and internships <span aria-hidden="true">&rarr;</span></Link>
+      </aside>
+      <section className="account-panel" aria-labelledby="login-title">
+        <h1 id="login-title">Log in</h1>
+        <p className="muted">Use your tdc student account to continue.</p>
+        <form className="form" onSubmit={submit}>
+          <label>email<input type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} /></label>
+          <div className="password-field">
+            <label htmlFor="login-password">password</label>
+            <div>
+              <input id="login-password" type={showPassword ? "text" : "password"} autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} />
+              <button type="button" className="linkish" aria-controls="login-password" onClick={() => setShowPassword(!showPassword)}>{showPassword ? "Hide" : "Show"}</button>
+            </div>
+          </div>
+          {error?.code === "PARTNER_ACCOUNT" ? (
+            <p className="note note-error" role="alert">Please use the partner portal: <a href={error.data?.url || PARTNER_PORTAL}>{(error.data?.url || PARTNER_PORTAL).replace(/^https:\/\//, "")}</a></p>
+          ) : error?.code === "VERIFY_IN_APP" ? (
+            <p className="note note-error" role="alert">confirm your email in the tdc app first, then log in here.</p>
+          ) : <ErrorNote error={error} />}
+          <button className="btn btn-yellow btn-block" disabled={busy}>{busy ? "logging in…" : "log in"}</button>
+          <div className="row-between small"><Link to="/forgot-password">forgot password?</Link><Link to="/signup">sign up</Link></div>
+        </form>
+        <p className="account-support">Hiring? <a href={PARTNER_PORTAL}>Open the employer portal</a></p>
+      </section>
     </div>
   );
 }

@@ -258,3 +258,112 @@ legend { font-weight: 700; margin-bottom: 8px; }
   .about-steps { grid-template-columns: repeat(3, 1fr); }
   .about-actions { grid-template-columns: 1fr 1fr; }
 }
+/* Public careers pages and student account entry */
+.top-row { min-height: 76px; }
+.top-nav { gap: 16px; }
+.top-links { gap: 8px; }
+.top-actions { gap: 10px; }
+.menu-symbol { width: 14px; height: 10px; border-block: 2px solid currentColor; }
+.menu-symbol[data-open="true"] { position: relative; border: 0; }
+.menu-symbol[data-open="true"]::before, .menu-symbol[data-open="true"]::after {
+  content: "";
+  position: absolute;
+  inset: 4px 0 auto;
+  border-top: 2px solid currentColor;
+  transform: rotate(45deg);
+}
+.menu-symbol[data-open="true"]::after { transform: rotate(-45deg); }
+
+.foot { background: #151613; border-top-width: 1px; }
+.foot-grid { padding-block: clamp(32px, 6vw, 64px); }
+.foot-base-links { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.foot-brand .site-brand-mark { font-size: 42px; }
+.foot-links a { display: inline-block; padding-block: 3px; }
+.foot-links h2 { font-size: 18px; }
+
+.home-hero {
+  min-height: clamp(380px, 42vw, 500px);
+  background: radial-gradient(ellipse at 90% 0%, #434127 0%, transparent 65%), #191c18;
+  padding: clamp(22px, 5vw, 58px);
+}
+.home-intro h1 { font-size: clamp(37px, 6vw, 75px); }
+.home-search { box-shadow: 0 8px 26px #0002; }
+.home-explore { background: #f9f1d8; border: 0; }
+.home-explore li:nth-child(2) .home-link-count { background: #e2efe6; }
+.home-explore li:nth-child(3) .home-link-count { background: #ebebf9; }
+.home-explore a, .about-paths a, .job-card { transition: background-color .18s ease, border-color .18s ease, box-shadow .18s ease; }
+.home-explore a:hover, .about-paths a:hover { background: #fffbef; }
+.home-section-head { border-bottom: 1px solid var(--line); padding-bottom: 14px; margin-bottom: 18px; }
+
+.listing-intro, .job-head, .empty-page {
+  background: linear-gradient(112deg, #fff0c9, var(--card) 80%);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: clamp(18px, 4vw, 38px);
+}
+.listing-intro h1 { margin: 0; text-transform: capitalize; }
+.listing-intro p { color: var(--muted); margin: 8px 0 0; }
+.job-head { align-items: center; margin-bottom: 20px; }
+.job-head .co-mark { width: 56px; height: 56px; }
+.job-head p { margin-bottom: 0; }
+.job-body section {
+  margin-bottom: 16px;
+  padding: clamp(14px, 3vw, 24px);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--card);
+}
+.job-body section h2 { margin-top: 0; }
+.job-side { align-self: start; }
+.job-card:hover { border-color: #c9aa60; box-shadow: 0 5px 16px #2a22100a; }
+.about-hero { background: linear-gradient(118deg, #fff0c9, var(--card) 85%); }
+.about-steps .card, .home-next .card, .about-actions .card { padding: clamp(16px, 3vw, 26px); }
+.home-next .card:last-child, .about-actions .card:last-child { background: #fff0c9; }
+
+.account-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 1000px;
+  margin: 0 auto;
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: 0 16px 40px #25190010;
+}
+.account-intro, .account-panel { padding: clamp(22px, 5vw, 54px); }
+.account-intro {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 16px;
+  background: radial-gradient(ellipse at 5% 100%, #474128 0%, transparent 70%), #191c18;
+  color: #fff;
+}
+.account-intro h2 { margin: 0; max-width: 15ch; font-size: clamp(27px, 4vw, 46px); letter-spacing: -.035em; }
+.account-intro p, .account-steps { color: #e6e2d5; margin: 0; }
+.account-intro a { color: #ffdf80; }
+.account-steps { padding-inline-start: 1.4rem; }
+.account-steps li { padding-inline-start: 5px; margin-bottom: 10px; }
+.account-steps li::marker { color: var(--yellow); font-weight: 700; }
+.account-panel { background: var(--card); min-width: 0; }
+.account-panel h1 { font-size: clamp(29px, 4vw, 42px); letter-spacing: -.035em; }
+.account-panel .form { margin-top: 22px; gap: 16px; }
+.account-panel label { text-transform: capitalize; }
+.account-panel .qr-card { box-shadow: 0 5px 18px #2a22100e; }
+.account-panel .store { min-width: min(150px, 100%); }
+.account-support { margin: 22px 0 0; border-top: 1px solid var(--line); padding-top: 16px; font-size: 14px; color: var(--muted); }
+.account-recovery { border: 1px solid var(--line); border-radius: 24px; }
+.password-field { display: grid; gap: 6px; }
+.password-field > div { position: relative; }
+.password-field input { padding-inline-end: 68px; }
+.password-field button { position: absolute; inset-inline-end: 8px; top: 4px; min-height: 38px; padding: 0 8px; }
+
+@media (min-width: 720px) {
+  .account-layout { grid-template-columns: minmax(0, .95fr) minmax(0, 1fr); }
+}
+@media (max-width: 860px) {
+  .top-nav { max-height: calc(100dvh - 76px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-explore a, .about-paths a, .job-card { transition: none; }
+}

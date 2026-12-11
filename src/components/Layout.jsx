@@ -30,7 +30,7 @@ function SiteHeader({ user, onLogout }) {
         <button type="button" ref={menuButton} className="top-toggle btn btn-line btn-sm"
           aria-expanded={open} aria-controls="main-navigation" onClick={() => setOpen(!open)}>
           <span>{open ? "Close" : "Menu"}</span>
-          <span aria-hidden="true">{open ? "×" : "☰"}</span>
+          <span className="menu-symbol" data-open={open} aria-hidden="true" />
         </button>
         <nav className="top-nav" id="main-navigation" aria-label="main" data-open={open}>
           <div className="top-links">
@@ -44,7 +44,10 @@ function SiteHeader({ user, onLogout }) {
             {user ? (
               <button type="button" className="btn btn-dark btn-sm" onClick={() => { close(); onLogout(); }}>Log out</button>
             ) : (
-              <NavLink to="/login" className="btn btn-dark btn-sm" onClick={close}>Log in</NavLink>
+              <>
+                <NavLink to="/login" className="btn btn-line btn-sm" onClick={close}>Log in</NavLink>
+                <NavLink to="/signup" className="btn btn-yellow btn-sm" onClick={close}>Sign up</NavLink>
+              </>
             )}
           </div>
         </nav>
@@ -77,12 +80,13 @@ function SiteFooter() {
           <nav className="foot-links" aria-label="Employer resources">
             <h2>For employers</h2>
             <a href={PARTNER_PORTAL}>Post a job</a>
-            <a href={PARTNER_PORTAL}>Partner portal</a>
           </nav>
         </div>
         <div className="foot-base">
-          <span>© {new Date().getFullYear()} tdc.</span>
-          <a href="https://gettdc.pk">Visit gettdc.pk <span aria-hidden="true">&nearr;</span></a>
+          <span>&copy; {new Date().getFullYear()} tdc.</span>
+          <div className="foot-base-links">
+            <a href="https://gettdc.pk">Visit gettdc.pk <span aria-hidden="true">&nearr;</span></a>
+          </div>
         </div>
       </div>
     </footer>
