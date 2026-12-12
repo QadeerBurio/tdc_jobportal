@@ -44,9 +44,9 @@ export default function Home() {
     <div className="jobs-home">
       <section className="home-hero" aria-labelledby="home-heading">
         <div className="home-intro">
-          <h1 id="home-heading">Find your next<br /><span>job or internship.</span></h1>
-          <p className="lead">Explore opportunities for students and fresh graduates across Pakistan.</p>
-          <form className="home-search" onSubmit={search} role="search" aria-label="Search jobs">
+          <h1 id="home-heading">Find your next <span>opportunity.</span></h1>
+          <p className="lead">Find jobs, scholarships, events, and student brands across Pakistan.</p>
+          <form className="home-search" onSubmit={search} role="search" aria-label="Search jobs and internships">
             <label htmlFor="q">Role or company
               <input id="q" type="search" value={q} onChange={(event) => setQ(event.target.value)} placeholder="Title, skill or company" />
             </label>
@@ -67,7 +67,7 @@ export default function Home() {
           )}
         </div>
         <aside className="home-explore" aria-labelledby="explore-heading">
-          <h2 id="explore-heading">Explore roles</h2>
+          <h2 id="explore-heading">Browse jobs by type</h2>
           {Number.isFinite(facets?.total) && <p className="home-count">{facets.total.toLocaleString("en-PK")} {facets.total === 1 ? "open role" : "open roles"}</p>}
           <ul>
             {quickLinks.map(({ label, to, detail, count }) => (
@@ -85,6 +85,13 @@ export default function Home() {
         </aside>
       </section>
 
+      <nav className="hub-links" aria-label="Explore student opportunities">
+        <Link to="/jobs"><strong>Jobs and internships <span aria-hidden="true">&nearr;</span></strong><span>Find your next role</span></Link>
+        <Link to="/scholarships"><strong>Scholarships <span aria-hidden="true">&nearr;</span></strong><span>Explore study and funding options</span></Link>
+        <Link to="/events"><strong>Events <span aria-hidden="true">&nearr;</span></strong><span>See upcoming public events</span></Link>
+        <Link to="/brands"><strong>Brands <span aria-hidden="true">&nearr;</span></strong><span>Discover tdc partners</span></Link>
+      </nav>
+
       <section className="home-latest" aria-labelledby="latest">
         <div className="row-between home-section-head">
           <h2 id="latest">Latest opportunities</h2>
@@ -96,16 +103,40 @@ export default function Home() {
           : <p className="card muted">No open listings right now. Check back soon.</p>}
       </section>
 
+      <section className="home-banner home-banner-student" aria-labelledby="home-scholarships">
+        <div>
+          <h2 id="home-scholarships">Scholarships and study abroad</h2>
+          <p>Browse international programmes, funding options, and application deadlines.</p>
+        </div>
+        <Link className="btn btn-dark btn-sm" to="/scholarships">Explore scholarships <span aria-hidden="true">&rarr;</span></Link>
+      </section>
+
+      <section className="home-guide" aria-labelledby="home-guide-title">
+        <div className="row-between home-section-head">
+          <h2 id="home-guide-title">How to apply</h2>
+          <Link to="/about">Read the application guide</Link>
+        </div>
+        <ol className="home-steps">
+          <li><h3>Find a role</h3><p>Search by role, city, or work arrangement. Check the requirements and deadline.</p></li>
+          <li><h3>Send your application</h3><p>Use your tdc resume or upload a PDF for roles that accept applications on tdc.</p></li>
+          <li><h3>Track your progress</h3><p>See updates for applications you submitted through tdc under My applications.</p></li>
+        </ol>
+      </section>
+
       <div className="home-next">
-        <section className="card">
-          <h2>Applying through tdc?</h2>
-          <p>Learn how to send your resume and follow your application.</p>
-          <Link to="/about">How tdc jobs works</Link>
+        <section className="home-banner home-banner-student">
+          <div>
+            <h2>New to tdc?</h2>
+            <p>Create your student account in the app, then use it to apply here.</p>
+          </div>
+          <Link className="btn btn-dark btn-sm" to="/signup">Get the app <span aria-hidden="true">&rarr;</span></Link>
         </section>
-        <section className="card">
-          <h2>Hiring students or graduates?</h2>
-          <p>Post a role and manage applications through the partner portal.</p>
-          <a href={PARTNER_PORTAL}>Post a job</a>
+        <section className="home-banner home-banner-employer">
+          <div>
+            <h2>Hiring early-career talent?</h2>
+            <p>Post jobs and internships and manage applications in the employer portal.</p>
+          </div>
+          <a className="btn btn-line btn-sm" href={PARTNER_PORTAL}>Post a job <span aria-hidden="true">&nearr;</span></a>
         </section>
       </div>
     </div>

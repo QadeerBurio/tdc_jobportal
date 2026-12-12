@@ -5,9 +5,8 @@ import { PARTNER_PORTAL, STORE } from "../api";
 
 function Logo({ onClick }) {
   return (
-    <Link to="/" className="site-brand" aria-label="tdc jobs home" onClick={onClick}>
+    <Link to="/" className="site-brand" aria-label="tdc home" onClick={onClick}>
       <span className="site-brand-mark" aria-hidden="true">tdc<span>.</span></span>
-      <span className="site-brand-name" aria-hidden="true">Jobs</span>
     </Link>
   );
 }
@@ -36,6 +35,9 @@ function SiteHeader({ user, onLogout }) {
           <div className="top-links">
             <NavLink to="/" end onClick={close}>Home</NavLink>
             <NavLink to="/jobs" onClick={close}>Jobs</NavLink>
+            <NavLink to="/scholarships" onClick={close}>Scholarships</NavLink>
+            <NavLink to="/events" onClick={close}>Events</NavLink>
+            <NavLink to="/brands" onClick={close}>Brands</NavLink>
             <NavLink to="/about" onClick={close}>About</NavLink>
             {user && <NavLink to="/applications" onClick={close}>My applications</NavLink>}
           </div>
@@ -63,19 +65,21 @@ function SiteFooter() {
         <div className="foot-grid">
           <div className="foot-brand">
             <Logo />
-            <p>Jobs and internships for students and fresh graduates across Pakistan.</p>
+            <p>Student opportunities, events, and partner brands across Pakistan.</p>
           </div>
-          <nav className="foot-links" aria-label="Explore jobs">
+          <nav className="foot-links" aria-label="Explore tdc">
             <h2>Explore</h2>
             <Link to="/jobs">Browse jobs</Link>
             <Link to="/jobs?kind=internship">Internships</Link>
-            <Link to="/jobs?remote=1">Remote roles</Link>
+            <Link to="/scholarships">Scholarships</Link>
+            <Link to="/events">Events</Link>
+            <Link to="/brands">Brands</Link>
           </nav>
           <nav className="foot-links" aria-label="Student resources">
             <h2>For students</h2>
-            <Link to="/about">How tdc jobs works</Link>
+            <Link to="/about">Application guide</Link>
             <Link to="/signup">Create a student account</Link>
-            <a href={STORE.app}>Get the tdc app</a>
+            <a href={STORE.app}>Download the tdc app <span aria-hidden="true">&nearr;</span></a>
           </nav>
           <nav className="foot-links" aria-label="Employer resources">
             <h2>For employers</h2>

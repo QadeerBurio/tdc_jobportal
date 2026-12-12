@@ -40,8 +40,8 @@ export default function Apply() {
 
   if (job === undefined) return <Loading />;
   if (!job) return <div className="empty-page"><h1>this job isn't available</h1><ErrorNote error={loadError} /><Link className="btn btn-dark" to="/jobs">see open jobs</Link></div>;
-  if (job.external) return <div className="narrow"><h1>{job.title}</h1><p>this job takes applications on the company's own site.</p>{job.applyUrl && <a className="btn btn-dark" href={job.applyUrl} target="_blank" rel="noopener noreferrer nofollow">Apply on company site</a>}</div>;
-  if (job.status !== "open") return <div className="narrow"><h1>{job.title}</h1><p className="note">this job is closed.</p></div>;
+  if (job.external) return <div className="narrow application-panel"><h1>{job.title}</h1><p>this job takes applications on the company's own site.</p>{job.applyUrl && <a className="btn btn-dark" href={job.applyUrl} target="_blank" rel="noopener noreferrer nofollow">Apply on company site</a>}</div>;
+  if (job.status !== "open") return <div className="narrow application-panel"><h1>{job.title}</h1><p className="note">this job is closed.</p></div>;
 
   const resume = resumes?.find((r) => r.id === source);
   const pickFile = (f) => {
@@ -66,7 +66,7 @@ export default function Apply() {
   };
 
   if (step === "done") return (
-    <div className="narrow center">
+    <div className="narrow center application-panel">
       <h1>sent ✓</h1>
       <p className="lead">your application for {job.title} at {job.company.name} is in. you'll see every update here and in the tdc app.</p>
       <Link className="btn btn-dark" to="/applications">my applications</Link>
@@ -74,7 +74,7 @@ export default function Apply() {
   );
 
   if (step === "review") return (
-    <div className="narrow">
+    <div className="narrow application-panel">
       <h1>check before you send</h1>
       <section className="card review" aria-labelledby="sees">
         <h2 id="sees">what {job.company.name} will see</h2>
@@ -94,7 +94,7 @@ export default function Apply() {
   );
 
   return (
-    <div className="narrow">
+    <div className="narrow application-panel">
       <h1>apply: {job.title}</h1>
       <p className="muted">{job.company.name} · {job.location}</p>
       <form className="card form" onSubmit={(e) => { e.preventDefault(); if (ready) setStep("review"); }}>

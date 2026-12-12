@@ -12,7 +12,7 @@ export function CompanyMark({ company, size = 44 }) {
 export function Tags({ job }) {
   return (
     <ul className="tags" aria-label="details">
-      <li>{job.kind === "internship" ? "internship" : job.type?.toLowerCase()}</li>
+      <li>{job.kind === "internship" ? "Internship" : job.type || "Job"}</li>
       {job.remote ? <li>remote</li> : job.city && <li>{cityLabel(job.city)}</li>}
       {job.paid === "paid" && <li className="tag-yellow">paid</li>}
       {job.paid === "unpaid" && <li>unpaid</li>}
@@ -24,14 +24,16 @@ export function Tags({ job }) {
 export default function JobCard({ job }) {
   return (
     <article className="card job-card">
-      <CompanyMark company={job.company} />
+      <CompanyMark company={job.company} size={38} />
       <div className="job-card-body">
         <h3><Link to={`/jobs/${job.id}`}>{job.title}</Link></h3>
-        <p className="muted">{job.company?.name || "company"} · {job.location}</p>
+        <p className="muted">{job.company?.name || "Company"}{job.location && <> &middot; {job.location}</>}</p>
         <Tags job={job} />
-        {job.salary && job.paid !== "unpaid" && <p className="salary">{job.salary}</p>}
+        <div className="job-card-meta">
+          {job.salary && job.paid !== "unpaid" && <span className="salary">{job.salary}</span>}
+          <span className="when muted">{ago(job.postedAt)}</span>
+        </div>
       </div>
-      <span className="when muted">{ago(job.postedAt)}</span>
     </article>
   );
 }

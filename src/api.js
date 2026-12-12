@@ -27,6 +27,14 @@ export async function api(path, { method = "GET", body, form, signal } = {}) {
   return data;
 }
 
+export const scholarshipsApi = {
+  list: async (signal) => {
+    const data = await api("/admin/exchange/all", { signal });
+    if (!Array.isArray(data)) throw new ApiError("Couldn't load scholarships.");
+    return data;
+  },
+};
+
 export const jobsApi = {
   list: (params, signal) => api(`/jobs-web/jobs?${new URLSearchParams(params)}`, { signal }),
   one: (id) => api(`/jobs-web/jobs/${encodeURIComponent(id)}`),

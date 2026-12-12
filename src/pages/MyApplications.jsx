@@ -13,15 +13,17 @@ export default function MyApplications() {
   useEffect(() => { jobsApi.myApplications().then((r) => setApps(r.applications)).catch((e) => { setError(e); setApps([]); }); }, []);
   return (
     <>
-      <h1 className="page-title">my applications</h1>
-      <p className="muted">the same list as in the tdc app.</p>
+      <header className="listing-intro applications-intro">
+        <h1 className="page-title">My applications</h1>
+        <p>Track your submitted applications and upcoming interviews.</p>
+      </header>
       <ErrorNote error={error} />
       {apps === null ? <Loading /> : apps.length === 0 ? (
         <div className="empty"><p>you haven't applied yet.</p><Link className="btn btn-dark" to="/jobs">find a job</Link></div>
       ) : (
         <ul className="list plain">
           {apps.map((a) => (
-            <li key={a.id} className="card job-card">
+            <li key={a.id} className="card job-card application-card">
               <CompanyMark company={{ name: a.job?.company, logo: a.job?.logo }} />
               <div className="job-card-body">
                 <h3>{a.job && !a.job.removed ? <Link to={`/jobs/${a.job.id}`}>{a.job.title}</Link> : a.job?.title || "a removed job"}</h3>

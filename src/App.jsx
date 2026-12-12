@@ -12,6 +12,8 @@ import Jobs from "./pages/Jobs";
 import Login from "./pages/Login";
 import MyApplications from "./pages/MyApplications";
 import NotFound from "./pages/NotFound";
+import Scholarships from "./pages/Scholarships";
+import StudentDirectory from "./pages/StudentDirectory";
 import SignupInApp from "./pages/SignupInApp";
 
 function SignedIn({ children }) {
@@ -29,6 +31,9 @@ export default function App() {
         <Route index element={<Home />} />
         <Route path="about" element={<About />} />
         <Route path="jobs" element={<Jobs />} />
+        <Route path="scholarships" element={<Scholarships />} />
+        <Route path="events" element={<StudentDirectory key="events" kind="events" />} />
+        <Route path="brands" element={<StudentDirectory key="brands" kind="brands" />} />
         <Route path="jobs/:id" element={<JobDetail />} />
         <Route path="jobs/:id/apply" element={<SignedIn><Apply /></SignedIn>} />
         <Route path="companies/:slug" element={<Company />} />

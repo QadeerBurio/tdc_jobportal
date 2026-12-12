@@ -119,7 +119,12 @@ describe("a job page", () => {
     mockFetch({ "GET /jobs-web/jobs/j1": [200, { job: job() }] });
     renderAt("/jobs/j1", <Route path="/jobs/:id" element={<JobDetail />} />, { user: null });
     expect(await screen.findByRole("link", { name: "log in to apply" })).toHaveAttribute("href", "/login?next=%2Fjobs%2Fj1%2Fapply");
-    const ld = JSON.parse(document.querySelector("script[type='application/ld+json']").textContent);
+    const script = await waitFor(() => {
+      const node = document.querySelector("script[type='application/ld+json']");
+      expect(node).toBeInTheDocument();
+      return node;
+    });
+    const ld = JSON.parse(script.textContent);
     expect(ld["@type"]).toBe("JobPosting");
     expect(ld.hiringOrganization.name).toBe("Hire Co");
     expect(ld.jobLocation.address.addressLocality).toBe("Karachi");
@@ -209,4 +214,38 @@ describe("my applications", () => {
     expect(screen.getByRole("link", { name: "Data Analyst" })).toHaveAttribute("href", "/jobs/j1");
     expect(screen.queryByRole("link", { name: "Old Job" })).toBeNull();
   });
+});
+
+test("scholarships publicly show app programme dates and allow filtering", async () => {
+  const calls = mockFetch({
+    "GET /admin/exchange/all": [200, [
+      { _id: "one", title: "Global Health", university: "Example University", location: "Italy", degree: "Masters", appStart: "2026-12-01", deadline: "2027-01-15", link: "example.org/apply", scholarship: { name: "Health Award", deadline: "2027-01-10T00:00:00Z" } },
+      { _id: "two", title: "Engineering Exchange", location: "Germany", degree: "Exchange", link: "javascript:alert(1)" },
+      { _id: "three", title: "Inactive programme", active: false },
+    ]],
+  });
+  renderAt("/scholarships", <Route path="*" element={<App />} />, { user: null });
+  expect(await screen.findByRole("heading", { name: "Global Health" })).toBeInTheDocument();
+  expect(screen.getByText("1 Dec 2026")).toBeInTheDocument();
+  expect(screen.getByText("15 Jan 2027")).toBeInTheDocument();
+  expect(screen.getByText("10 Jan 2027")).toBeInTheDocument();
+  expect(screen.getByRole("link", { name: "Visit programme website" })).toHaveAttribute("href", "https://example.org/apply");
+  expect(screen.queryByText("Inactive programme")).not.toBeInTheDocument();
+  fireEvent.change(screen.getByLabelText("Degree"), { target: { value: "Exchange" } });
+  expect(screen.queryByRole("heading", { name: "Global Health" })).not.toBeInTheDocument();
+  expect(screen.getByText("Programme website unavailable")).toBeInTheDocument();
+  expect(calls.map(({ path }) => path)).toEqual(["/api/admin/exchange/all"]);
+});
+
+test("the tdc portal shows public events and approved partner brands", async () => {
+  mockFetch({
+    "GET /events/feed": [200, { events: [{ _id: "e1", title: "Career Fair", city: "Karachi", date: "2027-01-15" }], pagination: { pages: 1 } }],
+    "GET /brands": [200, [{ _id: "b1", name: "Campus Cafe", cities: ["Karachi"], category: "Food" }]],
+  });
+  renderAt("/events", <Route path="*" element={<App />} />, { user: null });
+  expect(await screen.findByRole("heading", { name: "Career Fair" })).toBeInTheDocument();
+  const nav = screen.getByRole("navigation", { name: "main" });
+  fireEvent.click(nav.querySelector('a[href="/brands"]'));
+  expect(await screen.findByRole("heading", { name: "Campus Cafe" })).toBeInTheDocument();
+  expect(screen.getAllByRole("link", { name: "tdc home" })).toHaveLength(2);
 });
